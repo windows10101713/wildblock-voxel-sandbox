@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#a9d8e6" />
+    <meta name="description" content="Explore a sprawling, original voxel world full of biomes, caves, ores, and forgotten ruins." />
+    <title>Wildblock — Voxel Sandbox</title>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <header id="topbar" class="topbar game-ui">
+      <a class="brand" href="#" aria-label="Wildblock home">
+        <span class="brand-mark">W</span>
+        <span>WILDBLOCK <small>VOXEL EDITION</small></span>
+      </a>
+      <div class="world-status"><span class="status-dot"></span> <span id="world-status-label">THE GREEN</span> <span class="status-divider">/</span> SINGLEPLAYER</div>
+      <button id="pause-button" class="icon-button" type="button" aria-label="Open game menu">Ⅱ</button>
+    </header>
+    <section id="title-screen" class="title-screen" aria-label="Wildblock menu">
+      <div class="menu-shell">
+        <div class="menu-logo" aria-label="Wildblock">
+          <span class="logo-shadow">WILDBLOCK</span>
+          <small>VOXEL EDITION</small>
+        </div>
+        <div class="menu-panel">
+          <section id="view-main" class="menu-view">
+            <p class="menu-kicker">A WORLD BUILT BLOCK BY BLOCK</p>
+            <h1>Make a place<br />of your own.</h1>
+            <div class="menu-buttons">
+              <button id="singleplayer-button" class="menu-button primary" type="button">Singleplayer</button>
+              <button id="multiplayer-button" class="menu-button" type="button">Multiplayer</button>
+              <div class="menu-button-row">
+                <button id="options-button" class="menu-button" type="button">Options</button>
+                <button id="quit-button" class="menu-button" type="button">Quit Game</button>
+              </div>
+            </div>
+            <p id="menu-message" class="menu-message" role="status">Five biomes. Four forgotten ruins. A world to make your own.</p>
+          </section>
+
+          <section id="view-worlds" class="menu-view" hidden>
+            <button class="back-button" type="button" data-back="main">‹ Back</button>
+            <p class="menu-kicker">SINGLEPLAYER</p>
+            <h2>Select World</h2>
+            <div id="world-list" class="world-list" aria-label="Saved worlds"></div>
+            <button id="play-world-button" class="menu-button primary" type="button">Play Selected World</button>
+            <div class="menu-button-row world-actions">
+              <button id="create-world-button" class="menu-button" type="button">Create New World</button>
+              <button id="edit-world-button" class="menu-button" type="button">Edit World</button>
+            </div>
+            <button id="delete-world-button" class="menu-button danger" type="button">Delete Selected World</button>
+            <p id="world-message" class="menu-message" role="status">Explore five biomes, find four ruins, and dig for rare ores.</p>
+          </section>
+
+          <section id="view-world-settings" class="menu-view" hidden>
+            <button id="world-settings-back" class="back-button" type="button">‹ Back</button>
+            <p id="world-settings-kicker" class="menu-kicker">NEW WORLD</p>
+            <h2 id="world-settings-title">Create World</h2>
+            <form id="world-settings-form" class="world-settings-form">
+              <label for="world-name-input">World name</label>
+              <input id="world-name-input" maxlength="32" required value="New World" />
+              <label for="world-seed-input">Seed</label>
+              <div class="address-row">
+                <input id="world-seed-input" inputmode="numeric" required />
+                <button id="random-seed-button" class="menu-button compact" type="button">Random</button>
+              </div>
+              <label for="world-mode-input">Game mode</label>
+              <select id="world-mode-input">
+                <option value="creative">Creative</option>
+                <option value="survival">Survival</option>
+              </select>
+              <div class="menu-button-row settings-actions">
+                <button id="save-world-settings-button" class="menu-button primary" type="submit">Create World</button>
+                <button id="cancel-world-settings-button" class="menu-button" type="button">Cancel</button>
+              </div>
+            </form>
+            <p id="world-settings-message" class="menu-message" role="status"></p>
+          </section>
+
+          <dialog id="delete-world-dialog" class="confirm-dialog">
+            <p class="menu-kicker">DELETE WORLD</p>
+            <h2 id="delete-world-title">Delete this world?</h2>
+            <p>This also removes its saved blocks and inventory from this browser.</p>
+            <div class="menu-button-row">
+              <button id="confirm-delete-world" class="menu-button danger" type="button">Delete</button>
+              <button id="cancel-delete-world" class="menu-button" type="button">Cancel</button>
+            </div>
+          </dialog>
+
+          <section id="view-multiplayer" class="menu-view" hidden>
+            <button class="back-button" type="button" data-back="main">‹ Back</button>
+            <p class="menu-kicker">JAVA EDITION · PROTOCOL 47</p>
+            <h2>Multiplayer</h2>
+            <p class="menu-copy">Join the Wildblock server using the official Minecraft launcher.</p>
+            <label class="address-label" for="server-address">SERVER ADDRESS</label>
+            <div class="address-row">
+              <input id="server-address" value="localhost:25565" readonly />
+              <button id="copy-address-button" class="menu-button compact" type="button">Copy</button>
+            </div>
+            <ol class="connection-steps">
+              <li>Open the launcher and choose version <b>1.8.8</b>.</li>
+              <li>Select <b>Multiplayer → Direct Connect</b>.</li>
+              <li>Enter the address above. Browser multiplayer is not supported.</li>
+            </ol>
+            <p id="copy-status" class="menu-message" role="status"></p>
+          </section>
+
+          <section id="view-options" class="menu-view" hidden>
+            <button id="options-back-button" class="back-button" type="button">‹ Back</button>
+            <p class="menu-kicker">PREFERENCES</p>
+            <h2>Options</h2>
+            <label class="setting-row" for="sensitivity">
+              <span>Mouse sensitivity</span>
+              <output id="sensitivity-value" for="sensitivity">100%</output>
+            </label>
+            <input id="sensitivity" class="sensitivity-slider" type="range" min="40" max="200" step="5" value="100" />
+            <label class="setting-row" for="fov-setting">
+              <span>Field of view</span>
+              <output id="fov-value" for="fov-setting">74°</output>
+            </label>
+            <input id="fov-setting" class="sensitivity-slider" type="range" min="60" max="110" step="1" value="74" />
+            <label class="setting-row" for="render-distance">
+              <span>Render distance</span>
+              <output id="render-distance-value" for="render-distance">76 blocks</output>
+            </label>
+            <input id="render-distance" class="sensitivity-slider" type="range" min="32" max="180" step="4" value="96" />
+            <label class="toggle-row" for="invert-mouse">
+              <span>Invert mouse Y</span>
+              <input id="invert-mouse" type="checkbox" />
+            </label>
+            <div class="controls-card">
+              <b>CONTROLS</b>
+              <span>W A S D <i>Move</i></span>
+              <span>Space <i>Jump</i></span>
+              <span>Shift <i>Sprint</i></span>
+              <span>Mouse buttons <i>Break / place blocks</i></span>
+              <span>E <i>Open inventory</i></span>
+              <span>Esc <i>Pause</i></span>
+            </div>
+          </section>
+
+          <section id="view-inventory" class="menu-view" hidden>
+            <button id="inventory-close-button" class="back-button" type="button">‹ Back to Game</button>
+            <p id="inventory-kicker" class="menu-kicker">SURVIVAL INVENTORY</p>
+            <h2 id="inventory-title">Inventory</h2>
+            <div id="survival-inventory">
+              <p class="inventory-label">Main Inventory · click to move stacks</p>
+              <div id="main-inventory-grid" class="inventory-grid" aria-label="Main inventory"></div>
+            </div>
+            <div id="creative-inventory" hidden>
+              <p class="inventory-label">Creative Items · choose for selected hotbar slot</p>
+              <div id="creative-catalog" class="inventory-grid" aria-label="Creative item catalog"></div>
+            </div>
+            <p class="inventory-label">Hotbar · keys 1–9</p>
+            <div id="inventory-hotbar" class="inventory-grid inventory-hotbar" aria-label="Hotbar slots"></div>
+            <p id="inventory-message" class="menu-message" role="status">Click a stack to pick it up, then choose a slot.</p>
+          </section>
+
+          <section id="view-pause" class="menu-view" hidden>
+            <p class="menu-kicker">GAME PAUSED</p>
+            <h2>Back to the world?</h2>
+            <div class="menu-buttons">
+              <button id="resume-button" class="menu-button primary" type="button">Resume Game</button>
+              <button id="open-inventory-button" class="menu-button" type="button">Inventory <kbd>E</kbd></button>
+              <button id="pause-options-button" class="menu-button" type="button">Options</button>
+              <button id="set-spawn-button" class="menu-button" type="button">Set World Spawn Here</button>
+              <button id="title-button" class="menu-button" type="button">Quit to Title</button>
+            </div>
+            <p id="pause-message" class="menu-message" role="status"></p>
+          </section>
+        </div>
+        <footer class="menu-footer">
+          <span>WILDBLOCK · ORIGINAL VOXEL SANDBOX</span>
+          <span>JAVA SERVER: 1.8.8</span>
+        </footer>
+      </div>
+    </section>
+    <main>
+      <section class="hud game-ui" aria-label="Game status">
+        <div class="location-chip"><span class="compass">✳</span><span><b>THE GREEN</b><small id="coordinates">0, 0 · DAY 01</small></span></div>
+        <div class="target-name" id="target-name">READY WHEN YOU ARE</div>
+        <div class="mode-chip"><span class="mode-icon">◈</span> <span id="game-mode-label">CREATIVE MODE</span></div>
+      </section>
+      <section id="survival-status" class="survival-status game-ui" aria-label="Survival status" hidden>
+        <div class="survival-stat"><span>HEALTH <b id="health-value">20 / 20</b></span><i class="stat-bar"><i id="health-fill"></i></i></div>
+        <div class="survival-stat"><span>HUNGER <b id="hunger-value">20 / 20</b></span><i class="stat-bar"><i id="hunger-fill"></i></i></div>
+        <small id="daytime-label">DAY</small>
+      </section>
+      <div id="crosshair" class="crosshair game-ui" aria-hidden="true"><i></i><b></b></div>
+      <div id="target-outline" class="target-outline" aria-hidden="true"></div>
+      <section id="hotbar" class="hotbar game-ui" aria-label="Block selection"></section>
+      <div class="hint game-ui" id="hint"><kbd>W A S D</kbd> MOVE <span>·</span> <kbd>SPACE</kbd> JUMP <span>·</span> <kbd>SHIFT</kbd> SPRINT <span>·</span> LEFT CLICK MINE / ATTACK · RIGHT CLICK PLACE / EAT <span>·</span> <kbd>E</kbd> INVENTORY <span>·</span> <kbd>ESC</kbd> PAUSE</div>
+      <div id="toast" class="toast game-ui" role="status" aria-live="polite"></div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
