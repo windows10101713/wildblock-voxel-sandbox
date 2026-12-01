@@ -15,7 +15,7 @@
         <span class="brand-mark">W</span>
         <span>WILDBLOCK <small>VOXEL EDITION</small></span>
       </a>
-      <div class="world-status"><span class="status-dot"></span> <span id="world-status-label">THE GREEN</span> <span class="status-divider">/</span> SINGLEPLAYER</div>
+      <div class="world-status"><span class="status-dot"></span> <span id="world-status-label">THE GREEN</span> <span class="status-divider">/</span> <span id="play-mode-label">SINGLEPLAYER</span></div>
       <button id="pause-button" class="icon-button" type="button" aria-label="Open game menu">Ⅱ</button>
     </header>
     <section id="title-screen" class="title-screen" aria-label="Wildblock menu">
@@ -36,7 +36,7 @@
                 <button id="quit-button" class="menu-button" type="button">Quit Game</button>
               </div>
             </div>
-            <p id="menu-message" class="menu-message" role="status">Five biomes. Four forgotten ruins. A world to make your own.</p>
+            <p id="menu-message" class="menu-message" role="status">Seven biomes. Six lost landmarks. A world to make your own.</p>
           </section>
 
           <section id="view-worlds" class="menu-view" hidden>
@@ -49,8 +49,13 @@
               <button id="create-world-button" class="menu-button" type="button">Create New World</button>
               <button id="edit-world-button" class="menu-button" type="button">Edit World</button>
             </div>
+            <div class="menu-button-row world-actions">
+              <button id="export-world-button" class="menu-button" type="button">Export World</button>
+              <button id="import-world-button" class="menu-button" type="button">Import Backup</button>
+              <input id="import-world-file" type="file" accept="application/json,.json" hidden />
+            </div>
             <button id="delete-world-button" class="menu-button danger" type="button">Delete Selected World</button>
-            <p id="world-message" class="menu-message" role="status">Explore five biomes, find four ruins, and dig for rare ores.</p>
+            <p id="world-message" class="menu-message" role="status">Explore seven biomes, find six landmarks, and dig for rare ores.</p>
           </section>
 
           <section id="view-world-settings" class="menu-view" hidden>
@@ -69,6 +74,20 @@
               <select id="world-mode-input">
                 <option value="creative">Creative</option>
                 <option value="survival">Survival</option>
+              </select>
+              <label for="world-difficulty-input">Difficulty</label>
+              <select id="world-difficulty-input">
+                <option value="peaceful">Peaceful</option>
+                <option value="normal">Normal</option>
+                <option value="hard">Hard</option>
+              </select>
+              <label for="world-size-input">World size</label>
+              <select id="world-size-input">
+                <option value="80">Compact · 160 × 160</option>
+                <option value="96">Expanded · 192 × 192</option>
+                <option value="112">Vast · 224 × 224</option>
+                <option value="128" selected>Huge · 256 × 256</option>
+                <option value="160">Massive · 320 × 320</option>
               </select>
               <div class="menu-button-row settings-actions">
                 <button id="save-world-settings-button" class="menu-button primary" type="submit">Create World</button>
@@ -90,9 +109,36 @@
 
           <section id="view-multiplayer" class="menu-view" hidden>
             <button class="back-button" type="button" data-back="main">‹ Back</button>
-            <p class="menu-kicker">JAVA EDITION · PROTOCOL 47</p>
-            <h2>Multiplayer</h2>
-            <p class="menu-copy">Join the Wildblock server using the official Minecraft launcher.</p>
+            <p class="menu-kicker">LOCAL NETWORK · BROWSER EDITION</p>
+            <h2>Play Together</h2>
+            <section class="lan-panel" aria-label="LAN multiplayer">
+              <p class="lan-kicker">WILDBLOCK LAN WORLD</p>
+              <label for="lan-player-name">Player name</label>
+              <input id="lan-player-name" maxlength="16" value="Explorer" autocomplete="nickname" />
+              <label for="lan-server-address">Host address</label>
+              <div class="address-row">
+                <input id="lan-server-address" placeholder="Auto · same device" />
+                <button id="find-lan-address-button" class="menu-button compact" type="button">Find</button>
+              </div>
+              <label for="lan-room-code">Room code</label>
+              <div class="address-row">
+                <input id="lan-room-code" maxlength="6" placeholder="HOST CREATES CODE" autocomplete="off" />
+                <button id="join-lan-button" class="menu-button compact" type="button">Join</button>
+              </div>
+              <div class="lan-actions">
+                <button id="host-lan-button" class="menu-button primary" type="button">Host This World</button>
+                <button id="reconnect-lan-button" class="menu-button" type="button" hidden>Reconnect to Last Room</button>
+                <button id="enter-lan-button" class="menu-button primary" type="button" hidden>Enter LAN World</button>
+                <button id="disconnect-lan-button" class="menu-button danger" type="button" hidden>Disconnect</button>
+              </div>
+              <div id="lan-share-card" class="lan-share-card" hidden>
+                <span>ROOM CODE<strong id="lan-room-display">------</strong></span>
+                <p id="lan-address-list">Share the host address and room code with players on your Wi-Fi or LAN.</p>
+              </div>
+              <p id="lan-message" class="menu-message" role="status">Host and join on the same local network. Up to 8 players.</p>
+            </section>
+            <p class="menu-copy lan-separator">JAVA EDITION · PROTOCOL 47</p>
+            <p class="menu-copy">For the separate Java server, join with the official Minecraft 1.8.8 launcher.</p>
             <label class="address-label" for="server-address">SERVER ADDRESS</label>
             <div class="address-row">
               <input id="server-address" value="localhost:25565" readonly />
@@ -101,7 +147,7 @@
             <ol class="connection-steps">
               <li>Open the launcher and choose version <b>1.8.8</b>.</li>
               <li>Select <b>Multiplayer → Direct Connect</b>.</li>
-              <li>Enter the address above. Browser multiplayer is not supported.</li>
+              <li>Enter the address above to join the separate Java server; browser LAN uses the panel above.</li>
             </ol>
             <p id="copy-status" class="menu-message" role="status"></p>
           </section>
@@ -125,16 +171,34 @@
               <output id="render-distance-value" for="render-distance">76 blocks</output>
             </label>
             <input id="render-distance" class="sensitivity-slider" type="range" min="32" max="180" step="4" value="96" />
+            <section class="time-control-card" aria-label="World time controls">
+              <label class="setting-row" for="day-length-setting">
+                <span>Day cycle length</span>
+                <output id="day-length-value" for="day-length-setting">4 min</output>
+              </label>
+              <input id="day-length-setting" class="sensitivity-slider" type="range" min="120" max="600" step="30" value="240" />
+              <div class="time-control-actions">
+                <button id="set-morning-button" class="menu-button compact" type="button">Set Morning</button>
+                <button id="set-night-button" class="menu-button compact" type="button">Set Night</button>
+              </div>
+              <p id="world-clock-value" class="world-clock-value">World clock · start a world to set time</p>
+            </section>
             <label class="toggle-row" for="invert-mouse">
               <span>Invert mouse Y</span>
               <input id="invert-mouse" type="checkbox" />
             </label>
+            <label class="toggle-row" for="ambient-sound">
+              <span>Sound effects & cave ambience</span>
+              <input id="ambient-sound" type="checkbox" />
+            </label>
             <div class="controls-card">
               <b>CONTROLS</b>
               <span>W A S D <i>Move</i></span>
-              <span>Space <i>Jump</i></span>
+              <span>Space <i>Jump / swim up</i></span>
               <span>Shift <i>Sprint</i></span>
-              <span>Mouse buttons <i>Break / place blocks</i></span>
+              <span>Creative flight <i>Double-tap Space; hold Space / Shift to rise / descend</i></span>
+              <span>Left click <i>Break / attack</i></span>
+              <span>Right click <i>Place / use stations</i></span>
               <span>E <i>Open inventory</i></span>
               <span>Esc <i>Pause</i></span>
             </div>
@@ -144,12 +208,60 @@
             <button id="inventory-close-button" class="back-button" type="button">‹ Back to Game</button>
             <p id="inventory-kicker" class="menu-kicker">SURVIVAL INVENTORY</p>
             <h2 id="inventory-title">Inventory</h2>
-            <div id="survival-inventory">
-              <p class="inventory-label">Main Inventory · click to move stacks</p>
-              <div id="main-inventory-grid" class="inventory-grid" aria-label="Main inventory"></div>
+            <div id="survival-inventory" class="inventory-layout">
+              <div class="inventory-column inventory-storage">
+                <p class="inventory-label">Inventory · left click moves stack · right click splits</p>
+                <div id="main-inventory-grid" class="inventory-grid" aria-label="Main inventory"></div>
+                <aside id="inventory-item-card" class="item-detail-card" data-item-group="empty" aria-live="polite">
+                  <div class="item-detail-art"><span id="item-detail-icon" class="block-icon"></span><small id="item-detail-art-count"></small></div>
+                  <div class="item-detail-copy">
+                    <span id="item-detail-category" class="item-detail-category">ITEM INSPECTOR</span>
+                    <strong id="item-detail-name">Select an item</strong>
+                    <p id="item-detail-description">Choose a slot to inspect its use, material, and stack.</p>
+                  </div>
+                  <div class="item-detail-stats">
+                    <span><small>STACK</small><b id="item-detail-stack">—</b></span>
+                    <span><small>TYPE</small><b id="item-detail-type">—</b></span>
+                  </div>
+                </aside>
+              </div>
+              <div class="inventory-column inventory-crafting">
+                <section class="crafting-panel" aria-label="Crafting grid">
+                  <p class="inventory-label">2 × 2 Crafting · 3 × 3 at a table</p>
+                  <div class="crafting-workbench">
+                    <div id="crafting-grid" class="crafting-grid" aria-label="Crafting input"></div>
+                    <span class="crafting-arrow" aria-hidden="true">➜</span>
+                    <button id="craft-grid-result" class="inventory-slot crafting-result empty-slot" type="button" aria-label="Crafting result" disabled></button>
+                  </div>
+                  <p id="craft-grid-label" class="craft-grid-label">Arrange a 2 × 2 recipe pattern.</p>
+                </section>
+                <section id="station-panel" class="station-panel" hidden>
+                  <div class="station-heading">
+                    <span id="station-art" class="station-art block-icon"></span>
+                    <span><small id="station-label" class="inventory-label">WORKSTATION</small><strong id="station-title">Workbench</strong><em id="station-description">Arrange materials to make something useful.</em></span>
+                  </div>
+                  <div id="station-actions" class="station-actions"></div>
+                </section>
+                <section class="crafting-panel" aria-label="Recipe book">
+                  <p class="inventory-label">Recipe Book · click to load a pattern</p>
+                  <div id="crafting-recipes" class="crafting-recipes"></div>
+                </section>
+              </div>
             </div>
             <div id="creative-inventory" hidden>
-              <p class="inventory-label">Creative Items · choose for selected hotbar slot</p>
+              <p class="inventory-label">Block Library · filter, inspect, then choose a hotbar slot</p>
+              <div class="creative-catalog-tools">
+                <input id="creative-search" type="search" placeholder="Find a block…" aria-label="Search blocks" />
+                <select id="creative-category" aria-label="Filter blocks by category">
+                  <option value="all">All blocks</option>
+                  <option value="natural">Natural</option>
+                  <option value="building">Building</option>
+                  <option value="detail">Windows & details</option>
+                  <option value="mineral">Ores</option>
+                  <option value="utility">Utilities</option>
+                  <option value="fluid">Fluids</option>
+                </select>
+              </div>
               <div id="creative-catalog" class="inventory-grid" aria-label="Creative item catalog"></div>
             </div>
             <p class="inventory-label">Hotbar · keys 1–9</p>
@@ -176,6 +288,18 @@
         </footer>
       </div>
     </section>
+    <section id="death-screen" class="death-screen" aria-label="Death screen" aria-modal="true" role="dialog" hidden>
+      <div class="death-panel">
+        <p class="menu-kicker">SURVIVAL ENDED</p>
+        <h2>You Died</h2>
+        <p id="death-message">The world is still here. Choose what to do next.</p>
+        <div class="death-summary"><span>WORLD<strong id="death-world-name">—</strong></span><span>INVENTORY<strong>KEPT</strong></span></div>
+        <div class="death-actions">
+          <button id="respawn-button" class="menu-button primary" type="button">Respawn at World Spawn</button>
+          <button id="death-title-button" class="menu-button" type="button">Return to Title</button>
+        </div>
+      </div>
+    </section>
     <main>
       <section class="hud game-ui" aria-label="Game status">
         <div class="location-chip"><span class="compass">✳</span><span><b>THE GREEN</b><small id="coordinates">0, 0 · DAY 01</small></span></div>
@@ -185,12 +309,17 @@
       <section id="survival-status" class="survival-status game-ui" aria-label="Survival status" hidden>
         <div class="survival-stat"><span>HEALTH <b id="health-value">20 / 20</b></span><i class="stat-bar"><i id="health-fill"></i></i></div>
         <div class="survival-stat"><span>HUNGER <b id="hunger-value">20 / 20</b></span><i class="stat-bar"><i id="hunger-fill"></i></i></div>
-        <small id="daytime-label">DAY</small>
+        <small id="daytime-label">DAY · 06:43</small>
+      </section>
+      <section id="experience-status" class="experience-status game-ui" aria-label="Experience" hidden>
+        <span id="experience-level">LEVEL 0</span>
+        <i class="experience-track"><i id="experience-fill"></i></i>
+        <small id="experience-value">0 / 10 XP</small>
       </section>
       <div id="crosshair" class="crosshair game-ui" aria-hidden="true"><i></i><b></b></div>
       <div id="target-outline" class="target-outline" aria-hidden="true"></div>
       <section id="hotbar" class="hotbar game-ui" aria-label="Block selection"></section>
-      <div class="hint game-ui" id="hint"><kbd>W A S D</kbd> MOVE <span>·</span> <kbd>SPACE</kbd> JUMP <span>·</span> <kbd>SHIFT</kbd> SPRINT <span>·</span> LEFT CLICK MINE / ATTACK · RIGHT CLICK PLACE / EAT <span>·</span> <kbd>E</kbd> INVENTORY <span>·</span> <kbd>ESC</kbd> PAUSE</div>
+      <div class="hint game-ui" id="hint"><kbd>W A S D</kbd> MOVE <span>·</span> <kbd>SPACE</kbd> JUMP <span>·</span> <kbd>SHIFT</kbd> SPRINT <span>·</span> LEFT CLICK BREAK / ATTACK · RIGHT CLICK PLACE / USE <span>·</span> <kbd>E</kbd> INVENTORY <span>·</span> <kbd>ESC</kbd> PAUSE</div>
       <div id="toast" class="toast game-ui" role="status" aria-live="polite"></div>
     </main>
     <script type="module" src="/src/main.js"></script>

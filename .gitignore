@@ -6,4 +6,7 @@ dist/
 !.env.sample
 world/
 logs/
+saved-worlds/*.json
+saved-worlds/*.tmp
+!saved-worlds/.gitkeep
 .DS_Store
